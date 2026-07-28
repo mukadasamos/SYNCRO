@@ -26,6 +26,7 @@ const EXPECTED_LABELS = [
   'area:ops',
   'area:architecture',
   'area:quality',
+  'flaky',
   // Priorities
   'priority:p0',
   'priority:p1',

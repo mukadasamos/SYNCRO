@@ -191,6 +191,13 @@ node scripts/check-issue-governance.js
 node scripts/check-label-drift.js
 ```
 
+### Flaky test policy
+
+- CI may retry a failed test command once after a first failure.
+- The retry is bounded to a single automatic retry and must be reported in the workflow artifact and PR summary.
+- Tests that repeatedly fail should be quarantined or labeled with `flaky` and tracked for follow-up rather than being allowed to silently degrade the signal.
+- New flaky or quarantined tests should be linked to the `flaky` label and the quality triage workflow.
+
 ## Repository scripts
 
 Reusable automation belongs in [`scripts/`](./scripts/) or the appropriate package-level `scripts/` directory. Do not keep one-off conflict-resolution helpers, temporary migration repair scripts, PR body drafts, or ad-hoc `fix*.js` files in the repository root. If a cleanup or migration helper is worth preserving, move it under `scripts/`, give it a descriptive name, and document when it should be run. Delete throwaway helpers once the underlying issue is resolved.

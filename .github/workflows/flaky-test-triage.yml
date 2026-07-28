@@ -74,7 +74,7 @@ jobs:
               repo: context.repo.repo,
               title: `🔴 Critical Flaky Tests: ${triageData.critical} tests need investigation`,
               body: body,
-              labels: ['area:quality', 'flaky-tests', 'priority:p1'],
+              labels: ['area:quality', 'flaky', 'priority:p1'],
             });
 
       - name: Comment on PR with flaky test summary

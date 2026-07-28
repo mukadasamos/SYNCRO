@@ -73,11 +73,15 @@ describe('check-issue-governance', () => {
       assert.deepEqual(errors, [], `Expected no errors in issue templates, but got: ${errors.join(', ')}`);
     });
 
-    it('expected labels use colon-style names only', () => {
+    it('expected labels use colon-style names except for the special flaky label', () => {
       for (const name of EXPECTED_LABELS) {
         assert.ok(!name.includes('/'), `Expected colon-style label, got: ${name}`);
-        assert.ok(name.includes(':'), `Expected colon in label name: ${name}`);
+        assert.ok(name === 'flaky' || name.includes(':'), `Expected colon in label name: ${name}`);
       }
+    });
+
+    it('includes the flake tracking label in the governance taxonomy', () => {
+      assert.ok(EXPECTED_LABELS.includes('flaky'), 'Expected the flake tracking label to be part of the taxonomy');
     });
   });
 });

@@ -79,6 +79,11 @@ An issue can be closed under the following conditions:
 ### Long-form Implementation Artifacts
 - As outlined in [CONTRIBUTING.md](../CONTRIBUTING.md), all long-form implementation artifacts, summaries, or delivery notes must be stored in the `docs/archive/` directory rather than the repository root. This ensures that active project entrypoints remain clean.
 
+### Flake Policy and Triage
+- CI uses a bounded auto-retry policy: a single retry is allowed for a failed test command, and the retry outcome must be recorded in the workflow artifact and PR summary.
+- Repeatedly failing or intermittently unstable tests should be quarantined or labeled with the `flaky` label and routed to the quality triage workflow for follow-up.
+- Critical flaky tests must be tracked as `priority:p1` work and linked to the `area:quality` and `flaky` labels until the underlying issue is resolved.
+
 ---
 
 ## 5. Contact and Escalation

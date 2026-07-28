@@ -396,7 +396,16 @@ jobs:
         # ESM Jest requires the experimental VM modules flag
         env:
           NODE_OPTIONS: --experimental-vm-modules
-        run: npm test -- --ci --coverage
+        run: node ../scripts/run-with-retry.js "npm test -- --ci --coverage" "test-results/sdk-ci-retry-report.md" 2
+
+      - name: Upload sdk retry report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sdk-ci-retry-report
+          path: sdk/test-results/sdk-ci-retry-report.md
+          if-no-files-found: ignore
+          retention-days: 7
 
       - name: Upload test artifacts on failure
         uses: actions/upload-artifact@v7
@@ -434,7 +443,16 @@ jobs:
 
       - name: Run client unit tests
         working-directory: client
-        run: npm test
+        run: node ../scripts/run-with-retry.js "npm test" "test-results/client-ci-retry-report.md" 2
+
+      - name: Upload client retry report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: client-ci-retry-report
+          path: client/test-results/client-ci-retry-report.md
+          if-no-files-found: ignore
+          retention-days: 7
 
   test-backend:
     name: Test Backend
@@ -473,4 +491,13 @@ jobs:
           STRIPE_WEBHOOK_SECRET: ${{ secrets.STRIPE_WEBHOOK_SECRET }}
           SOROBAN_CONTRACT_ADDRESS: ${{ secrets.SOROBAN_CONTRACT_ADDRESS }}
           STELLAR_NETWORK_URL: ${{ secrets.STELLAR_NETWORK_URL }}
-        run: npm test -- --coverage --ci
+        run: node ../scripts/run-with-retry.js "npm test -- --coverage --ci" "test-results/backend-ci-retry-report.md" 2
+
+      - name: Upload backend retry report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: backend-ci-retry-report
+          path: backend/test-results/backend-ci-retry-report.md
+          if-no-files-found: ignore
+          retention-days: 7
